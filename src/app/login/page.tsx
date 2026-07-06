@@ -28,60 +28,39 @@ export default function LoginPage() {
     }
   };
 
+  const inputClass =
+    'w-full border border-gray-800 rounded-lg pl-9 pr-3 py-2 text-sm text-white bg-gray-950 placeholder:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-600';
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#05070d] p-4">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-center mb-1 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-          ChristTech
-        </h1>
+        <h1 className="text-2xl font-bold text-center mb-1 text-blue-500">TechZone</h1>
         <p className="text-center text-gray-500 text-sm mb-6">Sign in to your account</p>
 
-        <form onSubmit={handleSubmit} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+        <form onSubmit={handleSubmit} className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
           {error && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2 mb-4">
-              {error}
-            </p>
+            <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2 mb-4">{error}</p>
           )}
 
           <label className="text-xs text-gray-500 block mb-1">Email</label>
           <div className="relative mb-4">
-            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="name@example.com"
-              className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-100"
-            />
+            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className={inputClass} />
           </div>
 
           <label className="text-xs text-gray-500 block mb-1">Password</label>
           <div className="relative mb-5">
-            <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full border border-gray-200 rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-100"
-            />
+            <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+            <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" className={inputClass} />
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white text-sm font-medium py-2.5 rounded-lg hover:opacity-90 transition disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white text-sm font-medium py-2.5 rounded-lg hover:bg-blue-500 transition disabled:opacity-50">
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
 
           <p className="text-center text-sm text-gray-500 mt-4">
             Don&apos;t have an account?{' '}
-            <Link href="/register" className="text-indigo-600 font-medium hover:underline">
-              Create Account
-            </Link>
+            <Link href="/register" className="text-blue-400 font-medium hover:underline">Create Account</Link>
           </p>
         </form>
       </div>
